@@ -1,0 +1,29 @@
+{
+  "name": "Luma Development",
+  "identifier": "com.kyumin.luma.development",
+  "sourceURL": "https://gimgyumin.github.io/luma-dev/source.json",
+  "apps": [
+    {
+      "name": "Luma (Dev)",
+      "bundleIdentifier": "com.kyuminkim.luma.dev.p8h63b9kmj",
+      "developerName": "Kyumin",
+      "subtitle": "Development builds",
+      "localizedDescription": "Luma is a music client for Subsonic and OpenSubsonic servers. This source carries development builds for iPhone and iPad, published from the private Luma-Development repository.\n\nThese builds use Luma's development bundle identifier, so they install beside the public app. The IPA is unsigned; AltStore, SideStore or Feather signs it with your own certificate on install.",
+      "iconURL": "https://gimgyumin.github.io/luma-dev/icon.png",
+      "tintColor": "#55AFF8",
+      "category": "music",
+      "screenshots": [],
+      "versions": [
+        {
+          "version": "1.0",
+          "buildVersion": "261210",
+          "date": "2026-12-14T04:25:57Z",
+          "downloadURL": "https://gimgyumin.github.io/luma-dev/Luma-1.0-dev-261210.ipa",
+          "size": 15759417,
+          "minOSVersion": "18.6",
+          "localizedDescription": "Development build 1.0 (261210).\n\n- Duo inner-display layouts and iPad menu bar commands\n- Lossless 24-bit/48 kHz tier and HE-AAC negotiation\n- Gapless MP4 edit-list handling and AutoMix analysis budget\n- Artwork cache, playback telemetry and lyric timing updates\n\nRequires iOS/iPadOS 18.6 or later. This build installs beside the public Luma app because it uses the development bundle identifier."
+        }
+      ]
+    }
+  ]
+}
