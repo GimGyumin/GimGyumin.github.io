@@ -16,6 +16,15 @@
       "versions": [
         {
           "version": "1.0",
+          "buildVersion": "261216",
+          "date": "2026-12-15T02:56:45Z",
+          "downloadURL": "https://gimgyumin.github.io/luma-dev/Luma-1.0-dev-261216.ipa",
+          "size": 15833863,
+          "minOSVersion": "18.6",
+          "localizedDescription": "Development build 1.0 (261216).\n\n- Share links now open on Luma's share page for http servers too\n\nRequires iOS/iPadOS 18.6 or later."
+        },
+        {
+          "version": "1.0",
           "buildVersion": "261215",
           "date": "2026-12-15T02:26:47Z",
           "downloadURL": "https://gimgyumin.github.io/luma-dev/Luma-1.0-dev-261215.ipa",

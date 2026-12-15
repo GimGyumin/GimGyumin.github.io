@@ -49,11 +49,11 @@
 const korean = navigator.language.toLowerCase().startsWith("ko");
 const text = korean ? {
   loading: "불러오는 중…", missing: "공유 링크가 올바르지 않습니다.", expired: "만료되었거나 삭제된 공유입니다.",
-  unreadable: "여기에서는 이 공유를 불러올 수 없습니다.", open: "서버에서 열기", songs: n => `${n}곡`,
+  unreadable: "미리 듣기를 불러올 수 없습니다. 서버에서 열어 들으세요.", open: "서버에서 열기", songs: n => `${n}곡`,
   from: host => `${host}에서 공유한 음악`, shared: "공유한 음악"
 } : {
   loading: "Loading…", missing: "This share link is not valid.", expired: "This share has expired or was removed.",
-  unreadable: "This share can’t be loaded here.", open: "Open on Server", songs: n => n === 1 ? "1 song" : `${n} songs`,
+  unreadable: "No preview here. Open it on the server to listen.", open: "Open on Server", songs: n => n === 1 ? "1 song" : `${n} songs`,
   from: host => `Music shared from ${host}`, shared: "Shared Music"
 };
 document.documentElement.lang = korean ? "ko" : "en";
@@ -79,7 +79,7 @@ function shareAddress() {
     const url = new URL(new URLSearchParams(location.hash.slice(1)).get("u"));
     const match = url.pathname.match(/^(.*)\/share\/[^/]+\/?$/);
     if (!match || !["https:", "http:"].includes(url.protocol)) return null;
-    return { url, streams: `${url.origin}${match[1]}/share/s/` };
+    return { url, title: new URLSearchParams(location.hash.slice(1)).get("t"), streams: `${url.origin}${match[1]}/share/s/` };
   } catch { return null; }
 }
 
@@ -105,7 +105,7 @@ async function load() {
   $("open").textContent = text.open;
   $("open").hidden = false;
   $("source").textContent = text.from(share.url.host);
-  $("title").textContent = text.loading;
+  $("title").textContent = share.title || text.loading;
 
   let info, page;
   try {
@@ -118,7 +118,8 @@ async function load() {
     if (!Array.isArray(info.tracks)) throw new Error("no tracks");
     page = new DOMParser().parseFromString(html, "text/html");
   } catch {
-    $("title").textContent = text.unreadable;
+    $("title").textContent = share.title || text.shared;
+    $("subtitle").textContent = text.unreadable;
     return;
   }
 
