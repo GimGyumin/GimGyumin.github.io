@@ -16,6 +16,15 @@
       "versions": [
         {
           "version": "1.0",
+          "buildVersion": "261219",
+          "date": "2026-12-15T11:01:33Z",
+          "downloadURL": "https://gimgyumin.github.io/luma-dev/Luma-1.0-dev-261219.ipa",
+          "size": 15872155,
+          "minOSVersion": "18.6",
+          "localizedDescription": "Development build 1.0 (261219).\n\n- Add Music: confirm button on every sub screen\n- Add to Playlist: no false \"already in playlist\" for an empty selection\n- Sheets on light-cover playlists keep the system dark/light scheme\n\nRequires iOS/iPadOS 18.6 or later."
+        },
+        {
+          "version": "1.0",
           "buildVersion": "261218",
           "date": "2026-12-15T10:15:28Z",
           "downloadURL": "https://gimgyumin.github.io/luma-dev/Luma-1.0-dev-261218.ipa",
