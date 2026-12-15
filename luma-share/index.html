@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<title>Luma</title>
+<style>
+  :root { --bg: #fff; --ink: #000; --dim: #6e6e73; --line: #e5e5ea; --accent: #0a84ff; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #000; --ink: #fff; --dim: #98989f; --line: #2c2c2e; } }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--bg); color: var(--ink); font: 16px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+         max-width: 34rem; margin: 0 auto; padding: 32px 20px calc(120px + env(safe-area-inset-bottom)); }
+  header { text-align: center; }
+  #cover { width: min(70vw, 280px); aspect-ratio: 1; object-fit: cover; border-radius: 12px; background: var(--line); }
+  h1 { font-size: 1.4rem; margin-top: 20px; overflow-wrap: anywhere; }
+  .dim { color: var(--dim); }
+  ol { list-style: none; padding: 0; margin-top: 24px; }
+  li button { display: flex; gap: 12px; width: 100%; padding: 12px 0; border: 0; border-bottom: 1px solid var(--line);
+              background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  li .text { flex: 1; min-width: 0; }
+  li .title, li .artist { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  li[aria-current="true"] .title { color: var(--accent); }
+  a { color: var(--accent); }
+  .open { display: inline-block; margin-top: 24px; padding: 12px 24px; border-radius: 999px; background: var(--accent);
+          color: #fff; text-decoration: none; font-weight: 600; }
+  footer { margin-top: 32px; text-align: center; font-size: .8rem; }
+  audio { position: fixed; left: 12px; right: 12px; width: calc(100% - 24px); max-width: 34rem; margin: 0 auto;
+          bottom: calc(12px + env(safe-area-inset-bottom)); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img id="cover" alt="" hidden>
+    <h1 id="title">Luma</h1>
+    <p id="subtitle" class="dim"></p>
+    <a id="open" class="open" rel="noreferrer" hidden></a>
+  </header>
+  <ol id="tracks"></ol>
+</main>
+<footer class="dim" id="source"></footer>
+<audio id="player" controls preload="none" hidden></audio>
+<script>
+"use strict";
+const korean = navigator.language.toLowerCase().startsWith("ko");
+const text = korean ? {
+  loading: "불러오는 중…", missing: "공유 링크가 올바르지 않습니다.", expired: "만료되었거나 삭제된 공유입니다.",
+  unreadable: "여기에서는 이 공유를 불러올 수 없습니다.", open: "서버에서 열기", songs: n => `${n}곡`,
+  from: host => `${host}에서 공유한 음악`, shared: "공유한 음악"
+} : {
+  loading: "Loading…", missing: "This share link is not valid.", expired: "This share has expired or was removed.",
+  unreadable: "This share can’t be loaded here.", open: "Open on Server", songs: n => n === 1 ? "1 song" : `${n} songs`,
+  from: host => `Music shared from ${host}`, shared: "Shared Music"
+};
+document.documentElement.lang = korean ? "ko" : "en";
+
+const $ = id => document.getElementById(id);
+const player = $("player");
+
+function time(seconds) {
+  const s = Math.round(seconds || 0);
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+}
+
+function span(className, value) {
+  const node = document.createElement("span");
+  node.className = className;
+  node.textContent = value;
+  return node;
+}
+
+// The share address is in the fragment, which is never sent to the page's host.
+function shareAddress() {
+  try {
+    const url = new URL(new URLSearchParams(location.hash.slice(1)).get("u"));
+    const match = url.pathname.match(/^(.*)\/share\/[^/]+\/?$/);
+    if (!match || !["https:", "http:"].includes(url.protocol)) return null;
+    return { url, streams: `${url.origin}${match[1]}/share/s/` };
+  } catch { return null; }
+}
+
+function play(rows, index) {
+  if (index >= rows.length) return;
+  rows.forEach((row, i) => row.item.setAttribute("aria-current", String(i === index)));
+  player.hidden = false;
+  player.src = rows[index].src;
+  player.onended = () => play(rows, index + 1);
+  player.play().catch(() => {});
+}
+
+async function load() {
+  $("tracks").replaceChildren();
+  $("cover").hidden = $("open").hidden = player.hidden = true;
+  player.pause();
+  $("subtitle").textContent = $("source").textContent = "";
+  document.title = "Luma";
+
+  const share = shareAddress();
+  if (!share) { $("title").textContent = text.missing; return; }
+  $("open").href = share.url.href;
+  $("open").textContent = text.open;
+  $("open").hidden = false;
+  $("source").textContent = text.from(share.url.host);
+  $("title").textContent = text.loading;
+
+  let info, page;
+  try {
+    const response = await fetch(share.url.href, { credentials: "omit" });
+    if (response.status === 404 || response.status === 410) { $("title").textContent = text.expired; return; }
+    if (!response.ok) throw new Error(response.status);
+    const html = await response.text();
+    const literal = html.match(/window\.__SHARE_INFO__\s*=\s*("(?:[^"\\]|\\.)*")/);
+    info = JSON.parse(JSON.parse(literal[1]));
+    if (!Array.isArray(info.tracks)) throw new Error("no tracks");
+    page = new DOMParser().parseFromString(html, "text/html");
+  } catch {
+    $("title").textContent = text.unreadable;
+    return;
+  }
+
+  const tracks = info.tracks;
+  const albums = new Set(tracks.map(t => t.album));
+  const artists = new Set(tracks.map(t => t.artist));
+  const title = info.description || (albums.size === 1 && tracks[0]?.album) || text.shared;
+  const artist = artists.size === 1 ? tracks[0]?.artist : "";
+  $("title").textContent = document.title = title;
+  $("subtitle").textContent = [artist, text.songs(tracks.length)].filter(Boolean).join(" · ");
+
+  const image = page.querySelector('meta[property="og:image"]')?.content;
+  if (image && /^https?:\/\//.test(image)) { $("cover").src = image; $("cover").hidden = false; }
+
+  const rows = tracks.map(track => ({
+    item: document.createElement("li"),
+    src: share.streams + encodeURIComponent(track.id)
+  }));
+  rows.forEach((row, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    const names = span("text", "");
+    names.append(span("title", tracks[index].title || "—"), span("artist dim", tracks[index].artist || ""));
+    button.append(names, span("dim", time(tracks[index].duration)));
+    button.onclick = () => play(rows, index);
+    row.item.append(button);
+    $("tracks").append(row.item);
+  });
+}
+
+addEventListener("hashchange", load);
+load();
+</script>
+</body>
+</html>
