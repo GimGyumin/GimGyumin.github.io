@@ -16,6 +16,15 @@
       "versions": [
         {
           "version": "1.0",
+          "buildVersion": "261218",
+          "date": "2026-12-15T10:15:28Z",
+          "downloadURL": "https://gimgyumin.github.io/luma-dev/Luma-1.0-dev-261218.ipa",
+          "size": 15865182,
+          "minOSVersion": "18.6",
+          "localizedDescription": "Development build 1.0 (261218).\n\n- Refactor and test round, no feature changes\n- Tests regrouped by behaviour; services and large views split by responsibility\n\nRequires iOS/iPadOS 18.6 or later."
+        },
+        {
+          "version": "1.0",
           "buildVersion": "261216",
           "date": "2026-12-15T02:56:45Z",
           "downloadURL": "https://gimgyumin.github.io/luma-dev/Luma-1.0-dev-261216.ipa",
