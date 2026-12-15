@@ -16,6 +16,15 @@
       "versions": [
         {
           "version": "1.0",
+          "buildVersion": "261220",
+          "date": "2026-12-15T11:41:32Z",
+          "downloadURL": "https://gimgyumin.github.io/luma-dev/Luma-1.0-dev-261220.ipa",
+          "size": 15874996,
+          "minOSVersion": "18.6",
+          "localizedDescription": "Development build 1.0 (261220).\n\n- Long-press an album and choose Add to Playlist: the playlist rows work again\n\nRequires iOS/iPadOS 18.6 or later."
+        },
+        {
+          "version": "1.0",
           "buildVersion": "261219",
           "date": "2026-12-15T11:01:33Z",
           "downloadURL": "https://gimgyumin.github.io/luma-dev/Luma-1.0-dev-261219.ipa",
