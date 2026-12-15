@@ -16,6 +16,15 @@
       "versions": [
         {
           "version": "1.0",
+          "buildVersion": "261221",
+          "date": "2026-12-15T15:12:32Z",
+          "downloadURL": "https://gimgyumin.github.io/luma-dev/Luma-1.0-dev-261221.ipa",
+          "size": 15848640,
+          "minOSVersion": "18.6",
+          "localizedDescription": "Development build 1.0 (261221).\n\n- Korean: the Replay card in New Music showed English counts; it now uses the app language\n- Leaving a library page while it loads no longer shows the error view when you come back\n- The log no longer carries request URLs, titles or server names\n- Settings > About shows the same build number as the app\n- Playback internals reorganised (crossfade prefetch, session restore, Now Playing, audio interruptions); not yet checked on a device\n\nRequires iOS/iPadOS 18.6 or later."
+        },
+        {
+          "version": "1.0",
           "buildVersion": "261220",
           "date": "2026-12-15T11:41:32Z",
           "downloadURL": "https://gimgyumin.github.io/luma-dev/Luma-1.0-dev-261220.ipa",
