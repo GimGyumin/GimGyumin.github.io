@@ -23,7 +23,8 @@
   .brand strong { font-size: 1.2rem; letter-spacing: -.02em; }
   .kicker { font-size: .7rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
   #hero { display: grid; gap: 28px; margin-top: 28px; text-align: center; }
-  #cover { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 14px; box-shadow: 0 30px 70px rgb(0 0 0 / .45); }
+  /* Short screens (iPhone Duo's outer display) keep Play in view. */
+  #cover { width: min(100%, 48vh); width: min(100%, 48svh); margin: 0 auto; aspect-ratio: 1; object-fit: cover; border-radius: 14px; box-shadow: 0 30px 70px rgb(0 0 0 / .45); }
   h1 { font-size: clamp(1.9rem, 7vw, 2.8rem); line-height: 1.12; letter-spacing: -.025em; margin-top: 10px; overflow-wrap: anywhere; }
   #artist { font-size: 1.25rem; margin-top: 8px; }
   #meta { color: var(--dim); margin-top: 4px; }
@@ -36,7 +37,6 @@
   .chip svg { font-size: 20px; }
   #playAll { display: inline-flex; justify-content: center; align-items: center; gap: 8px; min-width: 200px; height: 48px; padding: 0 28px; border: 0;
              border-radius: 999px; background: #fff; color: #000; font-family: inherit; font-size: 1.02rem; font-weight: 600; cursor: pointer; }
-  #listen { margin-top: 18px; text-align: left; }
   section { margin-top: 48px; }
   h3 { font-size: 1.25rem; letter-spacing: -.01em; margin-bottom: 6px; }
   dl > div { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--line); }
@@ -52,11 +52,16 @@
     #page { max-width: 60rem; }
     #hero { grid-template-columns: 1fr 1fr; align-items: center; text-align: left; gap: 48px; }
     #actions { justify-content: flex-start; }
+    #cover { width: 100%; }
     #details { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; align-items: start; }
   }
   ol { list-style: none; padding: 0; }
-  ol button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 7px 0; border: 0;
-              border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  ol li { display: flex; align-items: center; border-bottom: 1px solid var(--line); }
+  ol .main { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; min-height: 52px; padding: 7px 0; border: 0;
+             background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .more { display: grid; place-items: center; flex: none; width: 44px; height: 44px; margin-right: -12px; border: 0; background: none;
+          color: inherit; cursor: pointer; }
+  .more svg { font-size: 22px; }
   .number { width: 22px; text-align: center; font-size: .85rem; color: var(--dim); flex: none; }
   .text { flex: 1; min-width: 0; }
   .line { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -78,7 +83,7 @@
   #sheet { position: fixed; inset: 0; z-index: 2; background: #1c1c1e; overflow: hidden; --ink: #fff; --dim: rgb(255 255 255 / .6);
            --track: rgb(255 255 255 / .25); --line: rgb(255 255 255 / .14); --chip: rgb(255 255 255 / .14); color: var(--ink); }
   #backdrop { position: absolute; inset: -80px; background: center / cover no-repeat; filter: blur(60px) saturate(1.5) brightness(.45); }
-  #player { position: relative; display: flex; flex-direction: column; max-width: 430px; height: 100%; margin: 0 auto; }
+  #player { position: relative; display: flex; flex-direction: column; max-width: 480px; height: 100%; margin: 0 auto; }
   #close { position: absolute; top: calc(4px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); z-index: 1;
            width: 72px; height: 28px; border: 0; background: none; cursor: pointer; }
   #close::after { content: ""; display: block; width: 36px; height: 5px; margin: 0 auto; border-radius: 3px; background: rgb(255 255 255 / .55); }
@@ -87,6 +92,24 @@
               -webkit-mask-image: linear-gradient(#000 72%, transparent); mask-image: linear-gradient(#000 72%, transparent); }
   #queue { position: absolute; inset: 0; overflow-y: auto; padding: calc(40px + env(safe-area-inset-top)) 28px 8px; }
   #panel { padding: 0 28px calc(14px + env(safe-area-inset-bottom)); }
+  /* Wider than a phone (iPhone Duo open, iPad): the whole sleeve, not a cropped strip. */
+  @media (min-width: 481px) {
+    #stage { margin: calc(48px + env(safe-area-inset-top)) 28px 24px; }
+    #bigCover { inset: auto 0 0; margin: auto; top: 0; width: auto; height: auto; max-width: 100%; max-height: 100%; aspect-ratio: 1;
+                border-radius: 14px; -webkit-mask-image: none; mask-image: none; }
+    #queue { padding: 0; }
+  }
+  /* Wide and short: the sleeve and the controls sit on either side of the fold. */
+  @media (min-width: 760px) and (orientation: landscape) and (max-height: 820px) {
+    #player { flex-direction: row; align-items: center; max-width: none; }
+    #stage { flex: 1 1 0; align-self: stretch; margin: 48px 32px; }
+    #panel { flex: 1 1 0; padding: 0 48px 0 32px; }
+  }
+  #lyrics { position: absolute; inset: 0; overflow-y: auto; padding: calc(44px + env(safe-area-inset-top)) 28px 40%; scrollbar-width: none;
+            -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 84%, transparent); mask-image: linear-gradient(transparent, #000 12%, #000 84%, transparent); }
+  #lyrics li { display: block; border: 0; padding: 9px 0; font-size: 1.5rem; line-height: 1.28; font-weight: 700; letter-spacing: -.02em; overflow-wrap: anywhere; }
+  #lyrics.synced li { opacity: .35; cursor: pointer; transform-origin: left center; transition: opacity .35s, transform .45s cubic-bezier(.32,.72,0,1); transform: scale(.97); }
+  #lyrics.synced li.now { opacity: 1; transform: none; }
   h2 { font-size: 1.35rem; }
   #nowArtist { font-size: 1.05rem; color: var(--dim); }
   #error { margin-top: 6px; color: var(--dim); }
@@ -105,9 +128,53 @@
   #transport svg { font-size: 44px; }
   #play svg { font-size: 54px; }
   .volumeRow { display: flex; align-items: center; gap: 12px; color: var(--dim); }
-  #footer { display: flex; justify-content: center; margin-top: 10px; min-height: 44px; }
-  #queueButton[aria-pressed="true"] { background: var(--chip); border-radius: 10px; }
-  #queueButton svg { font-size: 24px; }
+  #footer { display: grid; grid-template-columns: repeat(3, 1fr); justify-items: center; align-items: center; margin-top: 10px; min-height: 44px; }
+  #footer .control { width: 44px; height: 44px; }
+  #footer svg { font-size: 24px; }
+  #sheetDownload { grid-column: 1; } #queueButton { grid-column: 2; } #lyricsButton { grid-column: 3; }
+  #footer > * { grid-row: 1; }
+  #footer [aria-pressed="true"] { background: var(--chip); border-radius: 10px; }
+
+  #menu { position: absolute; z-index: 3; min-width: 210px; padding: 6px; border-radius: 16px; border: 1px solid var(--line);
+          background: rgb(44 44 48 / .88); -webkit-backdrop-filter: blur(30px) saturate(1.8); backdrop-filter: blur(30px) saturate(1.8);
+          box-shadow: 0 16px 48px rgb(0 0 0 / .45); transform-origin: var(--origin, top right); }
+  #menu button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: 10px;
+                 background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  #menu button:hover, #menu button:focus-visible { background: var(--chip); outline: none; }
+  #menu svg { font-size: 20px; flex: none; }
+
+  #creditPanel { position: fixed; inset: auto 0 0; width: 100%; max-width: 480px; max-height: 80vh; margin: 0 auto; padding: 24px 24px calc(28px + env(safe-area-inset-bottom));
+                 border: 0; border-radius: 24px 24px 0 0; background: #242428; color: #fff; overflow-y: auto; }
+  #creditPanel::backdrop { background: rgb(0 0 0 / .5); }
+  #creditPanel header { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+  #creditPanel header .text { flex: 1; min-width: 0; }
+  #creditPanel h4 { margin: 18px 0 2px; font-size: 1rem; }
+  #creditCover { width: 56px; height: 56px; border-radius: 8px; object-fit: cover; }
+  @media (min-width: 760px) { #creditPanel { inset: 0; height: fit-content; margin: auto; border-radius: 24px; } }
+  #toast { position: fixed; z-index: 4; left: 50%; top: calc(16px + env(safe-area-inset-top)); transform: translateX(-50%); max-width: calc(100vw - 32px);
+           padding: 10px 18px; border-radius: 999px; background: rgb(44 44 48 / .92); box-shadow: 0 8px 24px rgb(0 0 0 / .35); font-size: .9rem; }
+
+  button, .chip { transition: transform .25s cubic-bezier(.32,.72,0,1), opacity .2s; -webkit-tap-highlight-color: transparent; }
+  .chip:active, .control:active, #playAll:active, .more:active { transform: scale(.9); opacity: .75; }
+  @media (prefers-reduced-motion: no-preference) {
+    #hero:not(.loading) > * { animation: rise .6s cubic-bezier(.22,.8,.3,1) both; }
+    #hero:not(.loading) > :last-child { animation-delay: .08s; }
+    #mini { animation: pop .5s cubic-bezier(.3,1.25,.5,1) both; }
+    #menu { animation: menu .28s cubic-bezier(.3,1.2,.5,1) both; }
+    #creditPanel[open] { animation: up .42s cubic-bezier(.32,.72,0,1) both; }
+    #toast { animation: toast .3s ease-out both; }
+    #queue, #lyrics { animation: fade .3s ease-out both; }
+    .swap { animation: swap .4s cubic-bezier(.22,.8,.3,1) both; }
+    .control svg.fresh { animation: icon .28s cubic-bezier(.3,1.3,.5,1) both; }
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+  @keyframes pop { from { opacity: 0; transform: translateY(90px) scale(.92); } }
+  @keyframes menu { from { opacity: 0; transform: scale(.7); } }
+  @keyframes up { from { transform: translateY(100%); } }
+  @keyframes toast { from { opacity: 0; transform: translate(-50%, -20px); } }
+  @keyframes fade { from { opacity: 0; } }
+  @keyframes swap { from { opacity: 0; transform: translateX(14px); } }
+  @keyframes icon { from { opacity: 0; transform: scale(.5); } }
 </style>
 </head>
 <body>
@@ -126,20 +193,11 @@
         <button id="shuffle" class="chip" type="button">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4l5 4-5 4V9h-1.6l-7 9H3v-2h3.4l7-9H16zM3 6h4.4l2.7 3.4-1.3 1.6L6.4 8H3zm11 7.6 1.4 1.4H16v-3l5 4-5 4v-3h-2.6l-1.9-2.4z"/></svg>
     </button>
-        <a id="download" class="chip" rel="noreferrer" hidden>
+        <button id="download" class="chip" type="button" hidden>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v10.2l3.6-3.6L18 11l-6 6-6-6 1.4-1.4 3.6 3.6zM5 19h14v2H5z"/></svg>
-        </a>
+        </button>
       </div>
       <p id="status" role="status" hidden></p>
-      <div id="listen" hidden>
-        <input id="scrub" type="range" min="0" max="1000" value="0">
-        <div class="times"><span id="elapsed">0:00</span><span id="total">0:00</span></div>
-        <div id="volumeRow" class="volumeRow">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h4l5-5v16l-5-5H5z"/></svg>
-        <input id="volume" type="range" min="0" max="100" value="100">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3zM15 8.5a4 4 0 0 1 0 7v-2a2 2 0 0 0 0-3zM15 4a8.5 8.5 0 0 1 0 16v-2a6.5 6.5 0 0 0 0-12z"/></svg>
-        </div>
-      </div>
       <a id="open" rel="noreferrer" hidden></a>
     </div>
   </div>
@@ -179,6 +237,7 @@
     <div id="stage">
       <img id="bigCover" alt="">
       <ol id="queue" hidden></ol>
+      <ol id="lyrics" tabindex="0" hidden></ol>
     </div>
     <div id="panel">
       <h2 id="nowTitle" class="line"></h2>
@@ -204,6 +263,12 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3zM15 8.5a4 4 0 0 1 0 7v-2a2 2 0 0 0 0-3zM15 4a8.5 8.5 0 0 1 0 16v-2a6.5 6.5 0 0 0 0-12z"/></svg>
       </div>
       <div id="footer">
+        <button id="sheetDownload" class="control" type="button" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v10.2l3.6-3.6L18 11l-6 6-6-6 1.4-1.4 3.6 3.6zM5 19h14v2H5z"/></svg>
+        </button>
+        <button id="lyricsButton" class="control" type="button" aria-pressed="false" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-6l-5 4v-4H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zm0 2a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h5v2l2.4-2H19a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1zM7 12.6V8h4.2v4.2c0 1.5-.9 2.5-2.6 2.8v-1.2c.7-.2 1.1-.6 1.1-1.2zM13 12.6V8h4.2v4.2c0 1.5-.9 2.5-2.6 2.8v-1.2c.7-.2 1.1-.6 1.1-1.2z"/></svg>
+        </button>
         <button id="queueButton" class="control" type="button" aria-pressed="false" hidden>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h2v2H3zM8 5h13v2H8zM3 11h2v2H3zM8 11h13v2H8zM3 17h2v2H3zM8 17h13v2H8z"/></svg>
       </button>
@@ -211,6 +276,20 @@
     </div>
   </div>
 </div>
+<div id="menu" role="menu" hidden></div>
+<dialog id="creditPanel" aria-labelledby="creditTitle">
+  <header>
+    <img id="creditCover" alt="">
+    <div class="text"><h2 id="creditTitle" class="line"></h2><p id="creditArtist" class="line dim"></p></div>
+    <button id="creditClose" class="chip" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6l5.6-5.6L5 6.4z"/></svg>
+    </button>
+  </header>
+  <dl id="creditList"></dl>
+  <h4 id="creditInfoHeading"></h4>
+  <dl id="creditInfo"></dl>
+</dialog>
+<div id="toast" role="status" hidden></div>
 <audio id="audio" preload="none"></audio>
 <script>
 "use strict";
@@ -219,7 +298,7 @@ const text = korean ? {
   loading: "불러오는 중…", missing: "공유 링크가 올바르지 않습니다.", expired: "만료되었거나 삭제된 공유입니다.",
   unreadable: "미리 듣기를 불러올 수 없습니다. 서버에서 열어 들으세요.", failed: "이 곡을 재생할 수 없습니다.", unsupported: "이 브라우저는 원본 음원 형식을 재생하지 못합니다. Safari에서 열어 보십시오.",
   open: "서버에서 열기", download: "다운로드", play: "재생", pause: "일시 정지", previous: "이전 곡", next: "다음 곡",
-  shuffle: "임의 재생", position: "재생 위치", volume: "음량", queue: "곡 목록", player: "재생기 열기", close: "재생기 닫기",
+  shuffle: "임의 재생", position: "재생 위치", volume: "음량", closeCredits: "닫기", queue: "곡 목록", lyrics: "가사", more: "더 보기", viewCredits: "크레딧 보기", downloading: "다운로드 중…", downloaded: "다운로드 완료", downloadFailed: "다운로드할 수 없습니다.", player: "재생기 열기", close: "재생기 닫기",
   songs: n => `${n}곡`, brand: "공유한 음악", kicker: "회원님께 공유됨", playSong: "곡 재생", loadingAudio: "불러오는 중…",
   info: "곡 정보", credits: "크레딧", album: "앨범", artist: "아티스트", albumName: "앨범", year: "발매 연도", genre: "장르", length: "재생 시간",
   number: "트랙 번호", disc: "디스크 번호", count: "곡 수", file: "원본 파일", stream: "재생 음질", original: "원본", pitch: "내 서버, 내 보관함, 새로운 감상.", discover: "Luma 알아보기",
@@ -228,7 +307,7 @@ const text = korean ? {
   loading: "Loading…", missing: "This share link is not valid.", expired: "This share has expired or was removed.",
   unreadable: "No preview here. Open it on the server to listen.", failed: "This song can’t be played.", unsupported: "This browser can’t play the original file. Try Safari.",
   open: "Open on Server", download: "Download", play: "Play", pause: "Pause", previous: "Previous", next: "Next",
-  shuffle: "Shuffle", position: "Playback Position", volume: "Volume", queue: "Track List", player: "Open Player", close: "Close Player",
+  shuffle: "Shuffle", position: "Playback Position", volume: "Volume", closeCredits: "Close", queue: "Track List", lyrics: "Lyrics", more: "More", viewCredits: "View Credits", downloading: "Downloading…", downloaded: "Downloaded", downloadFailed: "Couldn’t download this song.", player: "Open Player", close: "Close Player",
   songs: n => n === 1 ? "1 song" : `${n} songs`, brand: "Shared Music", kicker: "Shared With You", playSong: "Play Song", loadingAudio: "Loading…",
   info: "Track Information", credits: "Credits", album: "Album", artist: "Artist", albumName: "Album", year: "Release Year", genre: "Genre", length: "Duration",
   number: "Track Number", disc: "Disc Number", count: "Songs", file: "Original File", stream: "Streaming Quality", original: "Original", pitch: "Your server. Your collection. An extraordinary way to listen.", discover: "Discover Luma",
@@ -240,7 +319,11 @@ const $ = id => document.getElementById(id);
 const audio = $("audio");
 const playIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15L20 12z"/></svg>';
 const pauseIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4.5v14H6zM13.5 5H18v14h-4.5z"/></svg>';
-let tracks = [], order = [], at = 0, scrubbing = false, started = false, cover = "";
+const moreIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm7 0a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm7 0a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/></svg>';
+const infoIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm0 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16zm-1 6.5h2V17h-2zM11 7h2v2h-2z"/></svg>';
+const downloadIcon = $("download").innerHTML;
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+let tracks = [], order = [], at = 0, scrubbing = false, started = false, cover = "", downloadable = false, lyrics = null, loads = 0;
 
 const current = () => tracks[order[at]];
 
@@ -306,6 +389,28 @@ function songDetails() {
   } catch { return {}; }
 }
 
+// Credits of every song and the lyrics are too long to carry as they are, so the
+// app deflates them.
+async function packedDetails() {
+  try {
+    const packed = new URLSearchParams(location.hash.slice(1)).get("z");
+    if (!packed) return {};
+    const bytes = Uint8Array.from(atob(packed.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
+    const value = await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).json();
+    return value && typeof value === "object" ? value : {};
+  } catch { return {}; }
+}
+
+function fileLine(extra) {
+  return [extra.f && String(extra.f).toUpperCase(), extra.b && `${extra.b} kbps`,
+          extra.bd && `${extra.bd}-bit`, extra.sr && `${extra.sr / 1000} kHz`].filter(Boolean).join(" · ");
+}
+
+function creditPairs(extra) {
+  const credits = Array.isArray(extra.c) ? extra.c.filter(c => Array.isArray(c) && c.length === 2) : [];
+  return credits.map(([role, name]) => [text.roles[role] || role, name]);
+}
+
 function entries(list, pairs) {
   list.replaceChildren(...pairs.filter(([, value]) => value).map(([name, value]) => {
     const item = document.createElement("div");
@@ -333,8 +438,7 @@ function describe(info, single) {
   $("artist").textContent = artist;
   $("meta").textContent = [single ? album : text.songs(tracks.length), year, total ? time(total) : ""].filter(Boolean).join(" · ");
 
-  const file = [extra.f && String(extra.f).toUpperCase(), extra.b && `${extra.b} kbps`,
-                extra.bd && `${extra.bd}-bit`, extra.sr && `${extra.sr / 1000} kHz`].filter(Boolean).join(" · ");
+  const file = fileLine(extra);
   const stream = extra.s === 0 ? text.original : extra.s ? `MP3 · ${extra.s} kbps` : "";
   entries($("info"), [
     [text.artist, artist], [text.albumName, album], [text.year, year], [text.genre, extra.g],
@@ -343,8 +447,8 @@ function describe(info, single) {
     [text.file, file], [text.stream, stream]
   ]);
 
-  const credits = Array.isArray(extra.c) ? extra.c.filter(c => Array.isArray(c) && c.length === 2) : [];
-  entries($("credits"), credits.map(([role, name]) => [text.roles[role] || role, name]));
+  const credits = creditPairs(extra);
+  entries($("credits"), credits);
   $("creditSection").hidden = !credits.length;
 
   $("albumSection").hidden = !album;
@@ -357,8 +461,7 @@ function describe(info, single) {
   if (!single) { $("albumSection").hidden = false; $("albumHead").hidden = !album; }
   else $("albumHead").hidden = false;
 
-  $("playAll").innerHTML = playIcon + "<span></span>";
-  $("playAll").lastChild.textContent = single ? text.playSong : text.play;
+  playing();
 }
 
 // Transcoded streams often report no length, so the server's value comes first.
@@ -369,20 +472,34 @@ function duration() {
 function progress() {
   const total = duration();
   const elapsed = scrubbing !== false ? scrubbing / 1000 * total : audio.currentTime;
-  for (const [range, now, end] of [["scrub", "elapsed", "total"], ["sheetScrub", "sheetElapsed", "sheetTotal"]]) {
-    $(range).value = total ? Math.round(elapsed / total * 1000) : 0;
-    fill($(range));
-    $(now).textContent = time(elapsed);
-    $(end).textContent = time(total);
-    $(range).setAttribute("aria-valuetext", `${time(elapsed)} / ${time(total)}`);
-  }
+  $("sheetScrub").value = total ? Math.round(elapsed / total * 1000) : 0;
+  fill($("sheetScrub"));
+  $("sheetElapsed").textContent = time(elapsed);
+  $("sheetTotal").textContent = time(total);
+  $("sheetScrub").setAttribute("aria-valuetext", `${time(elapsed)} / ${time(total)}`);
+  followLyrics(elapsed);
 }
 
+let shownPlaying = null;
 function playing() {
   const on = !audio.paused;
-  $("play").innerHTML = $("miniPlay").innerHTML = on ? pauseIcon : playIcon;
+  if (on !== shownPlaying) {
+    for (const id of ["play", "miniPlay"]) {
+      $(id).innerHTML = on ? pauseIcon : playIcon;
+      if (shownPlaying !== null) $(id).firstChild.classList.add("fresh");
+    }
+    shownPlaying = on;
+  }
   label("play", on ? text.pause : text.play);
   label("miniPlay", on ? text.pause : text.play);
+  $("playAll").innerHTML = (on ? pauseIcon : playIcon) + "<span></span>";
+  $("playAll").lastChild.textContent = on ? text.pause : tracks.length === 1 ? text.playSong : text.play;
+}
+
+function restart(node, name) {
+  node.classList.remove(name);
+  void node.offsetWidth;
+  node.classList.add(name);
 }
 
 function select(position, start) {
@@ -392,6 +509,7 @@ function select(position, start) {
   audio.src = track.src;
   $("miniTitle").textContent = $("nowTitle").textContent = track.title || "—";
   $("miniArtist").textContent = $("nowArtist").textContent = track.artist || "";
+  if (started) for (const id of ["miniTitle", "miniArtist", "nowTitle", "nowArtist"]) restart($(id), "swap");
   status("");
   $("next").disabled = at === order.length - 1;
   for (const list of [$("tracks"), $("queue")]) {
@@ -434,24 +552,197 @@ function back() {
 
 function forward() { select(at + 1, !audio.paused); }
 
-function showQueue(on) {
-  $("queue").hidden = !on;
-  $("bigCover").hidden = on || !cover;
-  $("queueButton").setAttribute("aria-pressed", String(on));
+// The stage shows the cover, the track list or the lyrics.
+function showStage(name) {
+  $("queue").hidden = name !== "queue";
+  $("lyrics").hidden = name !== "lyrics";
+  $("bigCover").hidden = !!name || !cover;
+  $("queueButton").setAttribute("aria-pressed", String(name === "queue"));
+  $("lyricsButton").setAttribute("aria-pressed", String(name === "lyrics"));
+  if (name === "lyrics") { lyricLine = -1; followLyrics(audio.currentTime); }
 }
 
-function showPlayer(on) {
-  $("sheet").hidden = !on;
+let lyricLine = -1, lyricTouch = 0;
+function fillLyrics() {
+  $("lyricsButton").hidden = !lyrics;
+  const synced = !!lyrics?.s;
+  $("lyrics").classList.toggle("synced", synced);
+  $("lyrics").replaceChildren(...(lyrics?.x ?? []).map(line => {
+    const item = document.createElement("li");
+    item.textContent = (synced ? line[1] : line) || "♪";
+    if (synced) item.onclick = () => { audio.currentTime = line[0] / 1000; lyricTouch = 0; progress(); };
+    return item;
+  }));
+}
+for (const type of ["wheel", "touchmove"]) $("lyrics").addEventListener(type, () => { lyricTouch = Date.now(); }, { passive: true });
+
+// Scrolling by hand pauses the following for a few seconds.
+function followLyrics(elapsed) {
+  if (!lyrics?.s || $("lyrics").hidden || $("sheet").hidden) return;
+  let line = -1;
+  while (line + 1 < lyrics.x.length && lyrics.x[line + 1][0] <= elapsed * 1000 + 150) line++;
+  if (line === lyricLine) return;
+  const first = lyricLine === -1;
+  lyricLine = line;
+  const list = $("lyrics");
+  [...list.children].forEach((item, i) => item.classList.toggle("now", i === line));
+  if (Date.now() - lyricTouch < 4000) return;
+  const item = list.children[Math.max(0, line)];
+  list.scrollTo({ top: item.offsetTop - list.clientHeight * .3, behavior: first || calm.matches ? "auto" : "smooth" });
+}
+
+// The mini player grows into Now Playing and shrinks back, its cover travelling along.
+const spring = { duration: 480, easing: "cubic-bezier(.32,.72,0,1)", fill: "both" };
+let motions = [];
+function clipTo(rect) {
+  return `inset(${Math.max(0, rect.top)}px ${innerWidth - rect.right}px ${Math.max(0, innerHeight - rect.bottom)}px ${rect.left}px round ${rect.height / 2}px)`;
+}
+
+async function showPlayer(on, from = 0) {
+  const sheet = $("sheet");
+  if (on !== sheet.hidden && motions.length === 0) return;
+  const run = motions = [];
+  sheet.hidden = false;
+  closeMenu();
   $("page").inert = $("mini").inert = on;
   document.body.style.overflow = on ? "hidden" : "";
-  if (on) $("close").focus(); else $("openPlayer").focus({ preventScroll: true });
+  const bar = $("mini").getBoundingClientRect();
+  if (calm.matches || !bar.width) {
+    run.push(sheet.animate({ opacity: on ? [0, 1] : [1, 0] }, { duration: 180, fill: "both" }));
+  } else {
+    const order = frames => on ? frames : frames.reverse();
+    const shift = `translateY(${from}px)`;
+    run.push(sheet.animate(order([
+      { clipPath: clipTo(bar), transform: "none" },
+      { clipPath: "inset(0px 0px 0px 0px round 0px)", transform: shift }]), spring));
+    run.push($("panel").animate(order([{ opacity: 0, transform: "translateY(60px)" }, { opacity: 1, transform: "none" }]), spring));
+    run.push($("mini").animate(order([{ opacity: 1 }, { opacity: 0 }]), { ...spring, duration: on ? 160 : 480 }));
+    if (!$("bigCover").hidden) {
+      const small = $("miniCover").getBoundingClientRect(), box = $("bigCover");
+      const width = box.offsetWidth, height = box.offsetHeight;
+      let left = box.offsetLeft, top = box.offsetTop;
+      for (let node = box.offsetParent; node && node !== sheet; node = node.offsetParent) { left += node.offsetLeft; top += node.offsetTop; }
+      run.push(box.animate(order([
+        { transformOrigin: "0 0", transform: `translate(${small.left - left}px, ${small.top - top}px) scale(${small.width / width}, ${small.height / height})` },
+        { transformOrigin: "0 0", transform: "none" }]), spring));
+    }
+  }
+  if (on) { $("close").focus({ preventScroll: true }); followLyrics(audio.currentTime); }
+  // A newer tap replaces this motion; only the last one settles the state.
+  await Promise.allSettled(run.map(motion => motion.finished));
+  if (motions !== run) { run.forEach(motion => motion.cancel()); return; }
+  sheet.hidden = !on;
+  run.forEach(motion => motion.cancel());
+  motions = [];
+  if (!on) $("openPlayer").focus({ preventScroll: true });
 }
 
-// The mini player only appears once the listener has started and scrolled past
-// the controls at the top.
-let controlsVisible = true;
-function updateMini() { $("mini").hidden = !started || controlsVisible; }
-new IntersectionObserver(([entry]) => { controlsVisible = entry.isIntersecting; updateMini(); }).observe($("listen").parentElement);
+// Pulling the cover or the handle down closes the player.
+for (const id of ["close", "bigCover"]) {
+  const handle = $(id);
+  let start = null, moved = 0;
+  handle.style.touchAction = "none";
+  handle.addEventListener("pointerdown", event => { start = event.clientY; moved = 0; handle.setPointerCapture(event.pointerId); });
+  handle.addEventListener("pointermove", event => {
+    if (start === null) return;
+    moved = Math.max(0, event.clientY - start);
+    $("sheet").style.transform = moved > 4 ? `translateY(${moved}px)` : "";
+  });
+  const end = () => {
+    if (start === null) return;
+    start = null;
+    $("sheet").style.transform = "";
+    if (moved > 110) showPlayer(false, moved);
+    else if (moved > 4 && !calm.matches) $("sheet").animate([{ transform: `translateY(${moved}px)` }, { transform: "none" }], { ...spring, fill: "none" });
+  };
+  handle.addEventListener("pointerup", end);
+  handle.addEventListener("pointercancel", end);
+  handle.addEventListener("click", event => { if (moved > 4) event.stopImmediatePropagation(); moved = 0; }, true);
+}
+
+function updateMini() { $("mini").hidden = !started; }
+
+let toastTimer;
+function toast(value, stays) {
+  clearTimeout(toastTimer);
+  $("toast").textContent = value;
+  $("toast").hidden = !value;
+  if (!stays) toastTimer = setTimeout(() => { $("toast").hidden = true; }, 2500);
+}
+
+// The server's download address packs the whole share into a ZIP. One song is
+// saved as the file the share streams, in the quality chosen in the app.
+const extensions = { flac: "flac", mpeg: "mp3", mp3: "mp3", mp4: "m4a", "x-m4a": "m4a", aac: "aac", ogg: "ogg", opus: "opus", wav: "wav", "x-wav": "wav", aiff: "aiff", "x-aiff": "aiff" };
+let downloading = false;
+async function download(track) {
+  if (!downloadable || downloading) return;
+  downloading = true;
+  toast(text.downloading, true);
+  try {
+    const response = await fetch(track.src, { credentials: "omit" });
+    if (!response.ok) throw new Error(response.status);
+    const data = await response.blob();
+    if (!data.size) throw new Error("empty");
+    const kind = data.type.split(";")[0].split("/")[1];
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(data);
+    link.download = `${[track.artist, track.title].filter(Boolean).join(" - ") || "Luma"}`.replace(/[\\/:*?"<>|]/g, "_")
+      + `.${extensions[kind] || String(track.extra.f || "audio").toLowerCase()}`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+    toast(text.downloaded);
+  } catch { toast(text.downloadFailed); }
+  downloading = false;
+}
+
+let menuOwner = null;
+function closeMenu() {
+  if ($("menu").hidden) return;
+  $("menu").hidden = true;
+  menuOwner?.setAttribute("aria-expanded", "false");
+  menuOwner?.focus({ preventScroll: true });
+  menuOwner = null;
+}
+
+function openMenu(track, owner) {
+  const same = menuOwner === owner;
+  closeMenu();
+  if (same) return;
+  const item = (icon, name, action) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.setAttribute("role", "menuitem");
+    button.innerHTML = icon;
+    button.append(span("", name));
+    button.onclick = () => { closeMenu(); action(); };
+    return button;
+  };
+  const menu = $("menu");
+  menu.replaceChildren(...(downloadable ? [item(downloadIcon, text.download, () => download(track))] : []),
+                       item(infoIcon, text.viewCredits, () => showCredits(track)));
+  menu.hidden = false;
+  menuOwner = owner;
+  owner.setAttribute("aria-expanded", "true");
+  const rect = owner.getBoundingClientRect();
+  const above = rect.bottom + menu.offsetHeight + 100 > innerHeight;
+  menu.style.setProperty("--origin", above ? "bottom right" : "top right");
+  menu.style.left = `${Math.max(12, rect.right - menu.offsetWidth) + scrollX}px`;
+  menu.style.top = `${(above ? rect.top - menu.offsetHeight : rect.bottom) + scrollY}px`;
+  menu.firstChild.focus({ preventScroll: true });
+}
+
+function showCredits(track) {
+  $("creditTitle").textContent = track.title || "—";
+  $("creditArtist").textContent = track.artist || "";
+  $("creditCover").hidden = !cover;
+  if (cover) $("creditCover").src = cover;
+  const roles = creditPairs(track.extra);
+  entries($("creditList"), roles.length ? roles : [[text.artist, track.artist]]);
+  const extra = track.extra;
+  entries($("creditInfo"), [[text.albumName, track.album], [text.year, extra.y && String(extra.y)], [text.genre, extra.g],
+    [text.number, extra.n && String(extra.n)], [text.length, track.duration ? time(track.duration) : ""], [text.file, fileLine(extra)]]);
+  $("creditPanel").showModal();
+}
 
 function status(value) {
   $("status").textContent = $("error").textContent = value;
@@ -468,20 +759,39 @@ function row(track, index, numbered) {
   const item = document.createElement("li");
   const button = document.createElement("button");
   button.type = "button";
+  button.className = "main";
   const names = span("text", "");
   names.append(span("line name", track.title || "—"), span("line dim", track.artist || ""));
   button.append(...(numbered ? [span("number", index + 1)] : []), names, span("time", time(track.duration)));
   button.onclick = () => playInOrder(index);
   item.append(button);
+  if (numbered) {
+    const more = document.createElement("button");
+    more.type = "button";
+    more.className = "more";
+    more.innerHTML = moreIcon;
+    more.setAttribute("aria-label", `${text.more}: ${track.title || ""}`);
+    more.setAttribute("aria-haspopup", "menu");
+    more.setAttribute("aria-expanded", "false");
+    more.onclick = event => { event.stopPropagation(); openMenu(track, more); };
+    item.append(more);
+  }
   return item;
 }
 
 async function load() {
+  const run = ++loads;
+  closeMenu();
+  if ($("creditPanel").open) $("creditPanel").close();
+  motions.forEach(motion => motion.cancel());
+  motions = [];
+  lyrics = null; downloadable = false;
+  $("hero").classList.add("loading");
   audio.pause();
   audio.removeAttribute("src");
   tracks = []; order = []; at = 0; cover = ""; started = false; status("");
   $("tracks").replaceChildren(); $("queue").replaceChildren();
-  for (const id of ["cover", "actions", "listen", "details", "mini", "sheet", "download", "open", "message"]) $(id).hidden = true;
+  for (const id of ["cover", "actions", "details", "mini", "sheet", "download", "sheetDownload", "open", "message"]) $(id).hidden = true;
   $("page").inert = $("mini").inert = false;
   document.body.style.overflow = "";
   document.documentElement.removeAttribute("style");
@@ -506,12 +816,23 @@ async function load() {
     if (!Array.isArray(info.tracks) || !info.tracks.length) throw new Error("no tracks");
     page = new DOMParser().parseFromString(html, "text/html");
   } catch {
+    if (run !== loads) return;
     fail(share.title || text.shared, text.unreadable);
     $("open").hidden = false;
     return;
   }
 
-  tracks = info.tracks.map(track => ({ ...track, src: `${share.base}s/${encodeURIComponent(track.id)}` }));
+  const packed = await packedDetails();
+  if (run !== loads) return;
+  const single = info.tracks.length === 1;
+  const known = Array.isArray(packed.k) ? packed.k : [];
+  // The share names its songs by token, so they are matched by position and title.
+  const detail = (track, index) => known[index]?.t === track.title ? known[index] : known.find(one => one?.t === track.title) ?? {};
+  tracks = info.tracks.map((track, index) => ({ ...track, extra: single ? songDetails() : detail(track, index),
+                                                src: `${share.base}s/${encodeURIComponent(track.id)}` }));
+  lyrics = single && Array.isArray(packed.l?.x) && packed.l.x.length ? packed.l : null;
+  downloadable = !!info.downloadable;
+  fillLyrics();
   order = tracks.map((_, i) => i);
   $("kicker").textContent = text.kicker;
 
@@ -533,32 +854,45 @@ async function load() {
     $("queue").append(row(track, index, false));
   });
 
-  describe(info, tracks.length === 1);
-  if (info.downloadable) $("download").href = `${share.base}d/${encodeURIComponent(info.id)}`;
-  $("download").hidden = !info.downloadable;
+  describe(info, single);
+  // A single song is saved as a file; several arrive as the server's ZIP.
+  $("download").onclick = () => single ? download(tracks[0]) : location.assign(`${share.base}d/${encodeURIComponent(info.id)}`);
+  $("download").hidden = $("sheetDownload").hidden = !downloadable;
+  $("hero").classList.remove("loading");
   $("shuffle").hidden = tracks.length < 2;
   $("queueButton").hidden = tracks.length < 2;
-  $("open").hidden = $("actions").hidden = $("listen").hidden = $("details").hidden = false;
-  showQueue(false);
+  $("open").hidden = $("actions").hidden = $("details").hidden = false;
+  showStage("");
   select(0, false);
 }
 
-label("previous", text.previous); label("next", text.next); label("scrub", text.position);
-label("volume", text.volume); label("queueButton", text.queue); label("download", text.download); label("sheetScrub", text.position); label("sheetVolume", text.volume);
+label("previous", text.previous); label("next", text.next); 
+label("queueButton", text.queue); label("download", text.download); label("sheetScrub", text.position); label("sheetVolume", text.volume);
+label("sheetDownload", text.download); label("lyricsButton", text.lyrics); label("creditClose", text.closeCredits);
+$("creditInfoHeading").textContent = text.info;
 $("brandKicker").textContent = text.brand;
 $("infoHeading").textContent = text.info; $("creditHeading").textContent = text.credits; $("albumHeading").textContent = text.album;
 $("pitch").textContent = text.pitch; $("discover").textContent = text.discover;
 label("shuffle", text.shuffle); label("openPlayer", text.player); label("close", text.close);
-$("playAll").onclick = () => playInOrder(0);
+$("playAll").onclick = () => started ? toggle() : playInOrder(0);
 $("shuffle").onclick = shuffle;
 $("play").onclick = $("miniPlay").onclick = toggle;
 $("previous").onclick = back;
 $("next").onclick = forward;
 $("openPlayer").onclick = () => showPlayer(true);
 $("close").onclick = () => showPlayer(false);
-addEventListener("keydown", event => { if (event.key === "Escape" && !$("sheet").hidden) showPlayer(false); });
-$("queueButton").onclick = () => showQueue($("queue").hidden);
-for (const id of ["scrub", "sheetScrub"]) {
+addEventListener("keydown", event => { 
+  if (event.key !== "Escape" || $("creditPanel").open) return;
+  if (!$("menu").hidden) closeMenu(); else if (!$("sheet").hidden) showPlayer(false);
+});
+addEventListener("click", event => { if (!$("menu").contains(event.target)) closeMenu(); });
+addEventListener("resize", closeMenu);
+$("queueButton").onclick = () => showStage($("queue").hidden ? "queue" : "");
+$("lyricsButton").onclick = () => showStage($("lyrics").hidden ? "lyrics" : "");
+$("sheetDownload").onclick = () => download(current());
+$("creditClose").onclick = () => $("creditPanel").close();
+$("creditPanel").onclick = event => { if (event.target === $("creditPanel")) $("creditPanel").close(); };
+for (const id of ["sheetScrub"]) {
   $(id).oninput = () => { scrubbing = Number($(id).value); progress(); };
   $(id).onchange = () => {
     const total = duration();
@@ -567,16 +901,16 @@ for (const id of ["scrub", "sheetScrub"]) {
     progress();
   };
 }
-for (const id of ["volume", "sheetVolume"]) {
+for (const id of ["sheetVolume"]) {
   $(id).oninput = () => {
     audio.volume = $(id).value / 100;
-    for (const other of ["volume", "sheetVolume"]) { $(other).value = $(id).value; fill($(other)); }
+    fill($(id));
   };
   fill($(id));
 }
 // iPhone and iPad keep volume on the hardware buttons and ignore this property.
 audio.volume = 0.5;
-$("volumeRow").hidden = $("sheetVolumeRow").hidden = audio.volume !== 0.5;
+$("sheetVolumeRow").hidden = audio.volume !== 0.5;
 audio.volume = 1;
 
 audio.onplay = () => { started = true; updateMini(); playing(); };
@@ -587,7 +921,7 @@ audio.onpause = playing;
 audio.onended = () => select(at + 1, true);
 audio.onerror = () => {
   if (!audio.getAttribute("src")) return;
-  status(audio.error?.code === MediaError.MEDIA_ERR_SRC_NOT_SUPPORTED && songDetails().s === 0 ? text.unsupported : text.failed);
+  status(audio.error?.code === MediaError.MEDIA_ERR_SRC_NOT_SUPPORTED && current()?.extra.s === 0 ? text.unsupported : text.failed);
 };
 if ("mediaSession" in navigator) {
   navigator.mediaSession.setActionHandler("previoustrack", back);
