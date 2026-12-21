@@ -16,6 +16,15 @@
       "versions": [
         {
           "version": "1.0",
+          "buildVersion": "261231",
+          "date": "2026-12-21T04:20:05Z",
+          "downloadURL": "https://gimgyumin.github.io/luma-dev/Luma-1.0-dev-261231.ipa",
+          "size": 16063095,
+          "minOSVersion": "18.6",
+          "localizedDescription": "Development build 1.0 (261231).\n\n- AutoMix: songs blend with filter sweeps and echo-outs, so transitions are easier to hear\n- AutoMix skips a silent opening and starts the mix where a song winds down\n- The audio quality label is flat, and its detail card uses Liquid Glass\n- The Apple Watch app is in the source but not in this IPA\n- App unit tests were not run, and this build has not been checked on a device\n\nRequires iOS/iPadOS 18.6 or later."
+        },
+        {
+          "version": "1.0",
           "buildVersion": "261230",
           "date": "2026-12-21T03:20:45Z",
           "downloadURL": "https://gimgyumin.github.io/luma-dev/Luma-1.0-dev-261230.ipa",
