@@ -16,6 +16,15 @@
       "versions": [
         {
           "version": "1.0",
+          "buildVersion": "261230",
+          "date": "2026-12-21T03:20:45Z",
+          "downloadURL": "https://gimgyumin.github.io/luma-dev/Luma-1.0-dev-261230.ipa",
+          "size": 16058211,
+          "minOSVersion": "18.6",
+          "localizedDescription": "Development build 1.0 (261230).\n\n- Artist page: the Info, Favorite and latest release card are flat again, the portrait and its video are framed smaller, and spacing is adjusted\n- Playing again after a long pause starts sooner\n- The Apple Watch app is in the source but not in this IPA\n- Unit tests were not run, and this build has not been checked on a device\n\nRequires iOS/iPadOS 18.6 or later."
+        },
+        {
+          "version": "1.0",
           "buildVersion": "261229",
           "date": "2026-12-21T02:59:00Z",
           "downloadURL": "https://gimgyumin.github.io/luma-dev/Luma-1.0-dev-261229.ipa",
