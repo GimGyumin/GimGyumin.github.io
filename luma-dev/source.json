@@ -16,6 +16,15 @@
       "versions": [
         {
           "version": "1.0",
+          "buildVersion": "270103",
+          "date": "2026-12-23T05:18:52Z",
+          "downloadURL": "https://gimgyumin.github.io/luma-dev/Luma-1.0-dev-270103.ipa",
+          "size": 16150306,
+          "minOSVersion": "18.6",
+          "localizedDescription": "Development build 1.0 (270103).\n\n- AutoMix: both songs stay clearly audible for about twice as long, and stereo lossless songs up to 96 kHz blend too\n- Queue: new layout with History above the playing song, and a separate section for songs you add with Play Next or Add to Queue\n- Album pages and the player background choose their colors in a new way, so covers with many colors no longer get a black page\n- Fixed: seeking after the queue ends, played songs returning to the queue, and problems after an interruption or when switching to a radio station\n- The player background stops moving while playback is paused\n- New lossless and Dolby icons, and a microphone for artists without a picture\n- The Apple Watch app is in the source but not in this IPA\n- App unit tests passed, but this build has not been checked on a device\n\nRequires iOS/iPadOS 18.6 or later."
+        },
+        {
+          "version": "1.0",
           "buildVersion": "261232",
           "date": "2026-12-21T19:00:55Z",
           "downloadURL": "https://gimgyumin.github.io/luma-dev/Luma-1.0-dev-261232.ipa",
