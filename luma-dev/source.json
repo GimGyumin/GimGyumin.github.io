@@ -16,6 +16,15 @@
       "versions": [
         {
           "version": "1.0",
+          "buildVersion": "270104",
+          "date": "2026-12-23T06:13:19Z",
+          "downloadURL": "https://gimgyumin.github.io/luma-dev/Luma-1.0-dev-270104.ipa",
+          "size": 16139730,
+          "minOSVersion": "18.6",
+          "localizedDescription": "Development build 1.0 (270104).\n\n- Settings rows no longer have icons, and other screens use plain system symbols instead of colored tiles\n- Storage: the question before clearing a category now appears right away as an alert, not after going back\n- Clearing the automatic music storage now asks first\n- The size shown for a category updates after you clear it\n- The Apple Watch app is in the source but not in this IPA\n- App unit tests passed and the screens were checked on an iPhone simulator, but not on a device\n\nRequires iOS/iPadOS 18.6 or later."
+        },
+        {
+          "version": "1.0",
           "buildVersion": "270103",
           "date": "2026-12-23T05:18:52Z",
           "downloadURL": "https://gimgyumin.github.io/luma-dev/Luma-1.0-dev-270103.ipa",
