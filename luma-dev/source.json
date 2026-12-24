@@ -16,6 +16,15 @@
       "versions": [
         {
           "version": "1.0",
+          "buildVersion": "270105",
+          "date": "2026-12-24T03:31:40Z",
+          "downloadURL": "https://gimgyumin.github.io/luma-dev/Luma-1.0-dev-270105.ipa",
+          "size": 16173991,
+          "minOSVersion": "18.6",
+          "localizedDescription": "Development build 1.0 (270105).\n\n- Artists without a picture show a microphone instead of a star, in lists, search, Home and on the artist page\n- Faster launch with a large library: Luma no longer sends the whole library to Spotlight every time\n- Changing one setting no longer redraws screens that do not use it\n- Artist page: albums and singles are listed newest first\n- Refreshed introduction, About and connection screens\n- The Apple Watch app is in the source but not in this IPA\n- App unit tests passed and the artist screens were checked on an iPhone simulator, but not on a device\n\nRequires iOS/iPadOS 18.6 or later."
+        },
+        {
+          "version": "1.0",
           "buildVersion": "270104",
           "date": "2026-12-23T06:13:19Z",
           "downloadURL": "https://gimgyumin.github.io/luma-dev/Luma-1.0-dev-270104.ipa",
