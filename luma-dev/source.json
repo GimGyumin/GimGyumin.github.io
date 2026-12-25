@@ -16,6 +16,15 @@
       "versions": [
         {
           "version": "1.0",
+          "buildVersion": "270107",
+          "date": "2026-12-25T14:34:32Z",
+          "downloadURL": "https://gimgyumin.github.io/luma-dev/Luma-1.0-dev-270107.ipa",
+          "size": 16317785,
+          "minOSVersion": "18.6",
+          "localizedDescription": "Development build 1.0 (270107).\n\n- The share sheet shows the artwork, title and artist of the song, album or playlist you share, instead of the link's address\n- The Apple Watch app is in the source but not in this IPA\n- App unit tests passed and the share sheet was checked on an iPhone simulator, but not on an iPad or a device\n\nRequires iOS/iPadOS 18.6 or later."
+        },
+        {
+          "version": "1.0",
           "buildVersion": "270106",
           "date": "2026-12-25T10:10:32Z",
           "downloadURL": "https://gimgyumin.github.io/luma-dev/Luma-1.0-dev-270106.ipa",
