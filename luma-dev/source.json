@@ -16,6 +16,15 @@
       "versions": [
         {
           "version": "1.0",
+          "buildVersion": "270106",
+          "date": "2026-12-25T10:10:32Z",
+          "downloadURL": "https://gimgyumin.github.io/luma-dev/Luma-1.0-dev-270106.ipa",
+          "size": 16314212,
+          "minOSVersion": "18.6",
+          "localizedDescription": "Development build 1.0 (270106).\n\n- Playlist pages look like album pages: a cover card, the same buttons and dividers, the description, and a More button on each song\n- Force Immersive View now applies to playlists too\n- Album and playlist pages use new page, text and button colors, matched to Luma for Mac\n- Match Album Background to Appearance: text stays readable on dark covers in light mode\n- Increase Contrast keeps all text readable on album and playlist pages\n- New layouts for Now Playing, Search, playlists and shelves on the open iPhone Duo\n- The Apple Watch app is in the source but not in this IPA\n- App unit tests passed and the album and playlist pages were checked on iPhone simulators, but not on an iPad or a device\n\nRequires iOS/iPadOS 18.6 or later."
+        },
+        {
+          "version": "1.0",
           "buildVersion": "270105",
           "date": "2026-12-24T03:31:40Z",
           "downloadURL": "https://gimgyumin.github.io/luma-dev/Luma-1.0-dev-270105.ipa",
