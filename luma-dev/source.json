@@ -16,6 +16,15 @@
       "versions": [
         {
           "version": "1.0",
+          "buildVersion": "270108",
+          "date": "2026-12-26T09:15:15Z",
+          "downloadURL": "https://gimgyumin.github.io/luma-dev/Luma-1.0-dev-270108.ipa",
+          "size": 16524168,
+          "minOSVersion": "18.6",
+          "localizedDescription": "Development build 1.0 (270108).\n\n- The player, lyrics, Library, Search, artist and album pages look and move more like Apple Music, also in landscape\n- Search finds songs by words in lyrics saved on your device, and recent searches keep songs and playlists\n- Library: choose and reorder sections; one menu for grid, list and order\n- New genre pages with large cards, songs, albums and artists\n- New music profile, opened from the account sheet\n- Song Transitions is one switch with a style and a length\n- The Apple Watch app is in the source but not in this IPA\n- Installed and opened on an iPhone, but the app unit tests did not run to the end and the new screens were not checked on a device or an iPad\n\nRequires iOS/iPadOS 18.6 or later."
+        },
+        {
+          "version": "1.0",
           "buildVersion": "270107",
           "date": "2026-12-25T14:34:32Z",
           "downloadURL": "https://gimgyumin.github.io/luma-dev/Luma-1.0-dev-270107.ipa",
