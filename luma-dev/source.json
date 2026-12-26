@@ -16,6 +16,15 @@
       "versions": [
         {
           "version": "1.0",
+          "buildVersion": "270109",
+          "date": "2026-12-26T16:33:54Z",
+          "downloadURL": "https://gimgyumin.github.io/luma-dev/Luma-1.0-dev-270109.ipa",
+          "size": 16965656,
+          "minOSVersion": "18.6",
+          "localizedDescription": "Development build 1.0 (270109).\n\n- iPad: Home, Library, Radio, artist, album and playlist pages are laid out more like Apple Music\n- iPad: artist pages show a wide photo when there is one, and albums end with “You Might Also Like”\n- iPad: the queue keeps the songs you added apart, with Clear and Add Songs\n- iPad: menus for playlists and pins in the sidebar, and File, Song, View and Controls in the menu bar\n- Pin menus name what they pin, and empty pages are now in Korean too\n- The Apple Watch app is in the source but not in this IPA\n- 2 of 2,368 app unit tests failed (lyrics scrolling and cover downloads). The iPad pages were checked on a simulator in dark mode, not in light mode or with larger text\n\nRequires iOS/iPadOS 18.6 or later."
+        },
+        {
+          "version": "1.0",
           "buildVersion": "270108",
           "date": "2026-12-26T09:15:15Z",
           "downloadURL": "https://gimgyumin.github.io/luma-dev/Luma-1.0-dev-270108.ipa",
