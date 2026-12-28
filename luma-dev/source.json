@@ -16,6 +16,15 @@
       "versions": [
         {
           "version": "1.0",
+          "buildVersion": "270111",
+          "date": "2026-12-28T12:42:51Z",
+          "downloadURL": "https://gimgyumin.github.io/luma-dev/Luma-1.0-dev-270111.ipa",
+          "size": 17133628,
+          "minOSVersion": "18.6",
+          "localizedDescription": "Development build 1.0 (270111).\n\n- If a song stops or fails on a weak network, it continues from the same place at a lower quality\n- The queue and position are saved on the server, and your other devices pick them up while they rest. This is on by default. Turn it off if several people share one account\n- iPhone Duo: turning an album or playlist page keeps its place, and the queue on the closed display shows More in full\n- The introduction scrolls as one page at the largest text sizes\n- The Apple Watch app is in the source but not in this IPA\n- All app unit tests that ran passed. Some UI tests failed on a busy Mac and passed when repeated. Checked on iOS 27.3 simulators only, not on a device or with a real Navidrome server\n\nRequires iOS/iPadOS 18.6 or later."
+        },
+        {
+          "version": "1.0",
           "buildVersion": "270110",
           "date": "2026-12-28T06:12:58Z",
           "downloadURL": "https://gimgyumin.github.io/luma-dev/Luma-1.0-dev-270110.ipa",
