@@ -16,6 +16,15 @@
       "versions": [
         {
           "version": "1.0",
+          "buildVersion": "270110",
+          "date": "2026-12-28T06:12:58Z",
+          "downloadURL": "https://gimgyumin.github.io/luma-dev/Luma-1.0-dev-270110.ipa",
+          "size": 17051528,
+          "minOSVersion": "18.6",
+          "localizedDescription": "Development build 1.0 (270110).\n\n- iPhone Duo: album and playlist pages and Now Playing are laid out like Apple Music, on the closed display held sideways and on the half-open inner display\n- Touch and hold the mini player to open a menu for the playing song\n- Albums open and close with a zoom again, on iPhone and iPad\n- Empty Playlists, Artists and Downloaded pages no longer freeze at the largest text size, and controls no longer overlap there\n- Luma asks before a password goes to a server over HTTP, and before the first lyrics go to OpenAI for translation\n- The language chosen in the introduction applies at once\n- Known: on a closed iPhone Duo held upright, More is cut off in the queue; turning an album or playlist page returns it to the top\n- The Apple Watch app is in the source but not in this IPA\n- All app unit tests that ran passed. One iPad UI test failed, then passed after the simulator was restarted. Checked on simulators only, not on a device or on iOS 18.6\n\nRequires iOS/iPadOS 18.6 or later."
+        },
+        {
+          "version": "1.0",
           "buildVersion": "270109",
           "date": "2026-12-26T16:33:54Z",
           "downloadURL": "https://gimgyumin.github.io/luma-dev/Luma-1.0-dev-270109.ipa",
