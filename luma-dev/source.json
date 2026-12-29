@@ -16,6 +16,15 @@
       "versions": [
         {
           "version": "1.0",
+          "buildVersion": "270116",
+          "date": "2026-12-29T10:18:59Z",
+          "downloadURL": "https://gimgyumin.github.io/luma-dev/Luma-1.0-dev-270116.ipa",
+          "size": 17280052,
+          "minOSVersion": "18.6",
+          "localizedDescription": "Development build 1.0 (270116).\n\n- First run is one introduction page, then sign-in, then Home. The Downloads, About Luma, What's New and in-app language pages are gone\n- Sign-in is one page: the address is checked first, then the username and password appear in the same box\n- Home shows saved content at once, or placeholders until it arrives. Loading, an empty library and a failed connection are different pages\n- Settings, server and account pages share one style. The Apple Music and web lookups are in Music Info\n- Privacy texts say where the listening history, the queue and sign-in details go\n- Automatic translation starts by itself again and translates lines that mix Korean and another language. The engine's page has a prompt field\n- Known: a tap on the lyrics page just after the controls start to hide is ignored\n- The Apple Watch app is in the source but not in this IPA; it needs a signed install\n- Unit tests on an iOS 18.6 simulator: 2597 run, none failed. UI tests on iPhone: 22 of 23 passed. Not checked on iOS 26 or later, or on a device\n\nRequires iOS/iPadOS 18.6 or later."
+        },
+        {
+          "version": "1.0",
           "buildVersion": "270114",
           "date": "2026-12-29T04:49:22Z",
           "downloadURL": "https://gimgyumin.github.io/luma-dev/Luma-1.0-dev-270114.ipa",
