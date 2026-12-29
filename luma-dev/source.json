@@ -16,6 +16,15 @@
       "versions": [
         {
           "version": "1.0",
+          "buildVersion": "270113",
+          "date": "2026-12-29T01:12:27Z",
+          "downloadURL": "https://gimgyumin.github.io/luma-dev/Luma-1.0-dev-270113.ipa",
+          "size": 17285759,
+          "minOSVersion": "18.6",
+          "localizedDescription": "Development build 1.0 (270113).\n\n- The iPhone side of the new Apple Watch playback: songs for the watch are AAC 256 kbps, or MP3 when the server cannot make AAC\n- The iPhone measures songs for the waveform in the watch app\n- The iPhone and the watch app must both be 270113. A watch app from an earlier build cannot start songs on the watch through this one\n- The Apple Watch app is in the source but not in this IPA; it needs a signed install\n- All unit tests were run on an iOS 26.5 simulator: 2494 passed, 1 known failure, 55 skipped. UI tests were not run, and this build was not checked on an iPhone or on iOS 18.6\n\nRequires iOS/iPadOS 18.6 or later."
+        },
+        {
+          "version": "1.0",
           "buildVersion": "270112",
           "date": "2026-12-28T15:37:04Z",
           "downloadURL": "https://gimgyumin.github.io/luma-dev/Luma-1.0-dev-270112.ipa",
