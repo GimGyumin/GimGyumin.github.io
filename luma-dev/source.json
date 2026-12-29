@@ -16,6 +16,15 @@
       "versions": [
         {
           "version": "1.0",
+          "buildVersion": "270114",
+          "date": "2026-12-29T04:49:22Z",
+          "downloadURL": "https://gimgyumin.github.io/luma-dev/Luma-1.0-dev-270114.ipa",
+          "size": 17317936,
+          "minOSVersion": "18.6",
+          "localizedDescription": "Development build 1.0 (270114).\n\n- Music settings are regrouped, with short explanations below the settings that need them\n- Animated covers are one choice: On, Wi-Fi Only or Off. If album and artist pages or the Lock Screen was off before, it is Off\n- Clear Apple Music Cache is in Storage; Clear Cache, onboarding and Reset Sign-In Data are in the Developer menu\n- Lyrics & Translation: the engine, its API key, address, model and style have a page of their own\n- Seeking in AAC or MP3 streams uses the complete song once it is on the device\n- Every quality is Automatic by default. A saved AAC 128 for cellular goes back to Automatic once. Dolby Atmos over cellular is off until you turn it on\n- The Apple Watch app is in the source but not in this IPA; it needs a signed install\n- Unit tests on an iOS 18.6 simulator: 2509 passed, 1 failed, 57 skipped. The cause of the failure was corrected, but the tests were not run again to the end. UI tests were not run, and the new screens were not checked on a simulator or a device\n\nRequires iOS/iPadOS 18.6 or later."
+        },
+        {
+          "version": "1.0",
           "buildVersion": "270113",
           "date": "2026-12-29T01:12:27Z",
           "downloadURL": "https://gimgyumin.github.io/luma-dev/Luma-1.0-dev-270113.ipa",
