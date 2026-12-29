@@ -16,6 +16,15 @@
       "versions": [
         {
           "version": "1.0",
+          "buildVersion": "270117",
+          "date": "2026-12-29T12:11:55Z",
+          "downloadURL": "https://gimgyumin.github.io/luma-dev/Luma-1.0-dev-270117.ipa",
+          "size": 17284111,
+          "minOSVersion": "18.6",
+          "localizedDescription": "Development build 1.0 (270117).\n\n- Sign-in: the first letters of the title and the text are no longer clipped on iOS 26 and later\n- Home: while the library loads for the first time, one centred page shows an icon, a title and the progress\n- Lyrics: a tap just after the controls start to hide brings them back\n- Known: on iPad in portrait with the sidebar open, the text of the loading page starts right at the sidebar's edge\n- The Apple Watch app is in the source but not in this IPA; it needs a signed install\n- On iOS 27.3 simulators: 2548 unit tests passed, 55 skipped, none failed; 23 UI tests on iPhone passed, 5 skipped. The final code was not run on iOS 18.6 or on a device\n\nRequires iOS/iPadOS 18.6 or later."
+        },
+        {
+          "version": "1.0",
           "buildVersion": "270116",
           "date": "2026-12-29T10:18:59Z",
           "downloadURL": "https://gimgyumin.github.io/luma-dev/Luma-1.0-dev-270116.ipa",
