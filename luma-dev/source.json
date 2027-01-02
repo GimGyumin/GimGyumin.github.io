@@ -16,6 +16,15 @@
       "versions": [
         {
           "version": "1.0",
+          "buildVersion": "270118",
+          "date": "2027-01-02T05:40:43Z",
+          "downloadURL": "https://gimgyumin.github.io/luma-dev/Luma-1.0-dev-270118.ipa",
+          "size": 17320884,
+          "minOSVersion": "18.6",
+          "localizedDescription": "Development build 1.0 (270118).\n\n- Translation Mode (iOS 26 and later, Apple Translation): Standard, Refine or Apple Intelligence First. Refine shows Apple Translation at once, then Apple Intelligence rewords the whole song on the device\n- Lines are chosen by their language: French or Spanish is translated into English, and a line already in your language is left alone\n- Show Pronunciation Automatically, off by default. Readings for Cyrillic, Greek and Devanagari; Japanese is read word by word\n- Fixed: closing the AirPlay picker hid a finished translation\n- Not confirmed: the quality of Apple Intelligence's wording, iPad, and a real device\n- The Apple Watch app is in the source but not in this IPA; it needs a signed install\n- On an iOS 27.3 simulator: 2644 unit tests passed, none failed; the lyrics UI test passed. Not run on iOS 18.6\n\nRequires iOS/iPadOS 18.6 or later."
+        },
+        {
+          "version": "1.0",
           "buildVersion": "270117",
           "date": "2026-12-29T12:11:55Z",
           "downloadURL": "https://gimgyumin.github.io/luma-dev/Luma-1.0-dev-270117.ipa",
