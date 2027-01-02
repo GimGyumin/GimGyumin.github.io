@@ -16,6 +16,15 @@
       "versions": [
         {
           "version": "1.0",
+          "buildVersion": "270119",
+          "date": "2027-01-02T07:59:38Z",
+          "downloadURL": "https://gimgyumin.github.io/luma-dev/Luma-1.0-dev-270119.ipa",
+          "size": 17415656,
+          "minOSVersion": "18.6",
+          "localizedDescription": "Development build 1.0 (270119).\n\n- Translation services (DeepSeek, OpenAI, Custom and the others) now read the whole song with its title and artist, and lines no longer shift. Songs are translated again once\n- One sentence about the song during its intro\n- Touch and hold a line for its words, literal translation and hidden meaning. This is a second request for each song, which the service may charge for\n- Luma asks for the agreement to send lyrics once more, because the title and artist are now sent too\n- Apple Translation and the choice of engine and model stay as they were. Refine is fixed, and Japanese is read in Hangul for Korean\n- Not confirmed: answers, quality and cost with a real API key, and this build on a real device\n- The Apple Watch app is in the source but not in this IPA; it needs a signed install\n- On iOS 27.3 simulators: 2674 unit tests passed, none failed; the lyrics UI test passed. Not run on iOS 18.6\n\nRequires iOS/iPadOS 18.6 or later."
+        },
+        {
+          "version": "1.0",
           "buildVersion": "270118",
           "date": "2027-01-02T05:40:43Z",
           "downloadURL": "https://gimgyumin.github.io/luma-dev/Luma-1.0-dev-270118.ipa",
